@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Private Electronic Night</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="password-screen" id="passwordScreen">
+  <h2>ACESSO RESTRITO</h2>
+  <input type="password" id="passwordInput" placeholder="Senha">
+  <button onclick="checkPassword()">ENTRAR</button>
+  <p id="errorMsg">Senha incorreta</p>
+</div>
+
+<div class="overlay hidden"></div>
+
+<div class="content hidden" id="content">
+  <h1>PRIVATE ELECTRONIC NIGHT</h1>
+
+  <div class="date">13 · JULHO</div>
+
+  <div class="lineup">
+    DJ SkiZzy<br>
+    DJ BRUTTO
+  </div>
+
+  <div id="countdown" class="countdown"></div>
+
+  <div class="info">
+    Evento exclusivo para convidados<br>
+    Música eletrônica diversificada<br>
+    Localização secreta
+  </div>
+
+  <div class="footer">
+    Access by invitation only
+  </div>
+</div>
+
+<script>
+  const PASSWORD = "SKIZZY13";
+
+  function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    const error = document.getElementById("errorMsg");
+
+    if (input === PASSWORD) {
+      document.getElementById("passwordScreen").style.display = "none";
+      document.querySelector(".overlay").classList.remove("hidden");
+      document.getElementById("content").classList.remove("hidden");
+    } else {
+      error.style.display = "block";
+    }
+  }
+
+  const eventDate = new Date("July 13, 2025 00:00:00").getTime();
+  const countdownEl = document.getElementById("countdown");
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    if (distance < 0) {
+      countdownEl.innerHTML = "HOJE É O DIA";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdownEl.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+</script>
+
+</body>
+</html>
